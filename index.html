@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>貝貝豹煉金實驗室｜讀書陪伴系統</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="assets/mask.js"></script>
+<script defer src="timer.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<main id="app">
+ <section id="login" class="page login-page">
+  <div class="login-holder">
+   <div class="logo-pet"><canvas class="baobao" width="507" height="338" aria-label="原版貝貝豹" role="img"></canvas></div>
+   <h1>貝貝豹煉金實驗室</h1>
+   <div id="login-error" role="alert"></div>
+   <form id="login-form">
+    <label class="sr-only" for="username">暱稱</label><input id="username" placeholder="Username" maxlength="40" required autocomplete="off">
+    <label class="sr-only" for="password">咒語</label><input id="password" type="password" placeholder="Password" required autocomplete="off">
+    <button type="submit">Login</button>
+    <p class="login-hint">展示用入口：任意暱稱，咒語 study</p>
+    <button type="button" class="guest" data-go="home">訪客進入</button>
+   </form>
+  </div>
+  <figure class="login-art">
+   <img src="assets/albedo-birthday.jpg" alt="阿貝多正在記錄花卉的生賀插畫" onerror="this.hidden=true">
+   <figcaption><a href="https://wiki.hoyolab.com/pc/genshin/entry/47" target="_blank" rel="noopener noreferrer">阿貝多生賀插畫來源（個人版可自行加入） · © COGNOSPHERE</a></figcaption>
+  </figure>
+ </section>
+ <section id="home" class="page home" hidden>
+  <div class="home-logo"><canvas class="baobao" width="507" height="338" role="img" aria-label="貝貝豹"></canvas></div>
+  <h1>貝貝豹煉金實驗室</h1>
+  <nav class="menu" aria-label="主頁">
+   <button data-go="about">角色介紹</button>
+   <button data-go="choose">讀書系統</button>
+   <button data-go="exit">退出</button>
+  </nav>
+ </section>
+ <section id="about" class="page choose" hidden>
+  <h1>角色介紹</h1>
+  <div id="about-grid" class="grid" aria-label="六種貝貝豹主題"></div>
+  <nav class="menu"><button data-go="home">↩︎</button><button data-go="choose">進入讀書系統</button></nav>
+ </section>
+ <section id="profile" class="page profile" hidden>
+  <div class="profile-layout">
+   <div class="profile-art"><canvas class="baobao" width="507" height="338" role="img" aria-label="貝貝豹"></canvas><div class="floor-shadow"></div></div>
+   <div class="textbox"><h1 id="profile-name"></h1><p id="profile-description"></p><p>從 00:00:00 開始陪你讀書。</p><p>3 小時後，獲得第一組道具。</p><p>6 小時後，完成華麗的煉金桌面。</p></div>
+  </div>
+  <nav class="menu"><button data-go="about">↩︎</button><button id="profile-study">進入讀書系統</button></nav>
+ </section>
+ <section id="choose" class="page choose" hidden>
+  <h1>讀書陪伴系統</h1>
+  <div id="study-grid" class="grid" aria-label="六種讀書主題"></div>
+  <nav class="menu"><button data-go="about">前往角色介紹</button><button data-go="home">離開讀書系統</button></nav>
+ </section>
+ <section id="study" class="page study" hidden>
+  <div class="container">
+   <div class="timer-container">
+    <h1 id="study-title">貝貝豹來陪你讀書囉~</h1>
+    <div class="music-player">
+     <label for="audio-source">白噪音</label>
+     <select id="audio-source"><option value="local">本機生成白噪音</option><option value="original">原本的白噪音（需自行加入檔案）</option></select>
+     <audio id="audio" controls loop preload="none" src="assets/white-noise-local.mp3" aria-label="白噪音播放控制"></audio>
+    </div>
+    <div id="pet-stage" class="pet-stage" data-level="0">
+     <div class="stage-light"></div>
+     <div class="pet-pack"><canvas id="study-pet" class="baobao" width="507" height="338" aria-label="原版貝貝豹" role="img"></canvas><div class="keyboard" aria-hidden="true"></div><span class="paw left-paw" aria-hidden="true"></span><span class="paw right-paw" aria-hidden="true"></span></div>
+     <img class="prop prop-one" id="prop-one" src="assets/cake.png" alt="">
+     <img class="prop prop-two" id="prop-two" src="assets/experiment/star.png" alt="">
+     <img class="prop prop-three" id="prop-three" src="assets/experiment/pot.png" alt="">
+     <img class="prop prop-four" id="prop-four" src="assets/experiment/bottle.png" alt="">
+     <img class="prop prop-five" id="prop-five" src="assets/experiment/pudding.png" alt="">
+    </div>
+    <div id="display" role="timer">00:00:00</div>
+    <div id="stage-label" aria-live="polite">初始造型</div>
+    <div class="timer-controls">
+     <button id="startButton">start</button><button id="stopButton">stop</button><button id="resetButton">reset</button>
+    </div>
+    <div id="timer-feedback" role="status"></div>
+   </div>
+  </div>
+  <nav class="menu"><button data-go="choose">更換陪伴主題</button><button data-go="home">離開讀書系統</button><button data-go="exit">離開貝貝豹煉金實驗室</button></nav>
+ </section>
+ <section id="exit" class="page exit" hidden>
+  <div id="exit-scene" class="exit-scene"><canvas class="baobao" width="507" height="338" role="img" aria-label="貝貝豹"></canvas><h1>今天辛苦了！</h1></div>
+  <button id="exit-play" class="plain-button">暫停動畫</button>
+  <nav class="menu"><button data-go="login">回到登入畫面</button><button data-go="home">↩︎</button></nav>
+ </section>
+</main>
+</body>
+</html>

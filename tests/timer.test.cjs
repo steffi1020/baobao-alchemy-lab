@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict');
+const T=require('../timer.js');
+let t=T.reset();assert.equal(T.format(T.elapsed(t,999999)),'00:00:00');
+t=T.start(t,1000);assert.equal(T.format(T.elapsed(t,61000)),'00:01:00');
+t=T.start(t,2000);assert.equal(t.startedAt,1000);
+t=T.stop(t,61000);assert.equal(T.elapsed(t,100000),60000);
+t=T.start(t,100000);assert.equal(T.elapsed(t,101000),61000);
+assert.equal(T.stage(3*T.HOUR-1),0);assert.equal(T.stage(3*T.HOUR),1);
+assert.equal(T.stage(6*T.HOUR-1),1);assert.equal(T.stage(6*T.HOUR),2);
+assert.equal(T.stage(12*T.HOUR),2);
+assert.equal(T.format(6*T.HOUR),'06:00:00');
+assert.equal(T.format(100*T.HOUR),'100:00:00');
+assert.equal(T.stage(T.elapsed(T.reset(),100000)),0);
+assert.equal(T.valid({elapsed:1,startedAt:null}),true);assert.equal(T.valid({elapsed:-1,startedAt:null}),false);
+console.log('PASS: count-up, no duplicate start, pause/resume, 3h and 6h threshold, reset, persisted state validation.');
